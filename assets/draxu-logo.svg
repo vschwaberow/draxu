@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091a30" />
+      <stop offset="100%" stop-color="#1b4f72" />
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5cfdd0" />
+      <stop offset="100%" stop-color="#2ac0ff" />
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 20 H20 V0" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1" />
+    </pattern>
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+  <rect width="420" height="200" rx="22" fill="url(#bgGradient)" />
+  <rect width="420" height="200" rx="22" fill="url(#grid)" />
+  <g transform="translate(36 40)">
+    <g filter="url(#dropShadow)">
+      <rect x="0" y="0" width="120" height="120" rx="18" fill="#101f34" />
+      <path d="M36 34 H84" stroke="#58ffc7" stroke-width="8" stroke-linecap="round" />
+      <path d="M36 60 H96" stroke="#2ac0ff" stroke-width="8" stroke-linecap="round" />
+      <path d="M36 86 H70" stroke="#58ffc7" stroke-width="8" stroke-linecap="round" />
+      <circle cx="96" cy="60" r="18" fill="#10263c" stroke="#58ffc7" stroke-width="6" />
+      <circle cx="96" cy="60" r="8" fill="#2ac0ff" />
+    </g>
+    <g transform="translate(150 30)" font-family="'IBM Plex Sans', 'Segoe UI', sans-serif">
+      <text font-size="60" font-weight="600" fill="#f3f6fb">draxu</text>
+      <text y="50" font-size="18" font-weight="400" letter-spacing="10" fill="#8fbfdf">DATA RESHAPE</text>
+      <text y="80" font-size="18" font-weight="400" letter-spacing="10" fill="#8fbfdf">ACCELERATOR</text>
+    </g>
+  </g>
+</svg>

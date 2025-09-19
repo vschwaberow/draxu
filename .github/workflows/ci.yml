@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        build_type: [Debug, Release]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DDRAXU_BUILD_TESTS=ON -DDRAXU_WARN_AS_ERRORS=ON -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+        shell: bash
+      - name: Build
+        run: cmake --build build --config ${{ matrix.build_type }}
+        shell: bash
+      - name: Test
+        run: ctest --test-dir build --output-on-failure --build-config ${{ matrix.build_type }}
+        shell: bash
+
+  sanitize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure with sanitizers
+        run: >-
+          cmake -S . -B build -DDRAXU_BUILD_TESTS=ON -DDRAXU_WARN_AS_ERRORS=ON
+          -DCMAKE_BUILD_TYPE=Debug
+          -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined"
+          -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"
+        shell: bash
+      - name: Build
+        run: cmake --build build --config Debug
+        shell: bash
+      - name: Test
+        run: ctest --test-dir build --output-on-failure --build-config Debug
+        shell: bash

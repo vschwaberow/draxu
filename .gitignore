@@ -1,0 +1,52 @@
+# Build directories
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+Testing/
+CMakeScripts/
+
+# CMake artifacts
+CMakeCache.txt
+cmake_install.cmake
+*.cmake
+Makefile
+
+# Compiled objects and libraries
+*.o
+*.obj
+*.lo
+*.la
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.exe
+*.out
+
+# Compiler and coverage outputs
+*.pch
+*.pdb
+*.ilk
+*.gcda
+*.gcno
+*.profraw
+*.profdata
+
+# Editor and IDE metadata
+.vscode/
+.idea/
+*.suo
+*.user
+*.code-workspace
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*.swo
+
+# OS-specific files
+.DS_Store
+Thumbs.db
